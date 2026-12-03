@@ -1,0 +1,14 @@
+# Fichiers de session R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.RDataTmp
+.Ruserdata
+
+# Sorties générées au mauvais endroit
+scripts/outputs/
+
+# Fichiers intermédiaires de knit
+*.knit.md
+*_cache/
+*_files/

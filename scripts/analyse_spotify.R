@@ -15,6 +15,11 @@ library(lmtest)
 # 2. IMPORTATION DES DONNEES
 # ---------------------------------------------------------
 
+# Travailler depuis la racine du projet, que le script soit lancé
+# depuis la racine (.Rproj) ou depuis le dossier scripts/
+if (basename(getwd()) == "scripts") setwd("..")
+dir.create("outputs/plots", recursive = TRUE, showWarnings = FALSE)
+
 spotify <- read.csv("data/genres_v2.csv")
 
 head(spotify)
@@ -279,14 +284,6 @@ p7 <- fviz_nbclust(
   method = "wss"
 )
 
-print(p7)
-
-ggsave(
-  "outputs/plots/elbow_method.png",
-  plot = p7,
-  width = 8,
-  height = 5
-)
 print(p7)
 
 ggsave(
